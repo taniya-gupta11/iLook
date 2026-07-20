@@ -1,0 +1,69 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron electron/main.js --enable-experimental-web-platform-features --enable-features=AllowLoopbackInPeerConnection,WebRtcAllowExternalAudioCapture",
+    "electron:build": "npm run build && electron-builder",
+    "backend": "cd backend_n && uvicorn main:app --reload --port 8000",
+    "start": "concurrently -k \"npm run dev\" \"npm run electron\""
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "electron-audio-loopback": "^1.0.6",
+    "electronmon": "^2.0.4",
+    "framer-motion": "^12.38.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.4.27",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^41.1.1",
+    "electron-builder": "^26.8.1",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.3",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.vyanlook.ilookassistant",
+    "productName": "iLook Assistant",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/**/*", 
+      "node_modules/**/*",
+      "!node_modules/.vite",
+      "!src"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+          "icon": "public/ilookLogo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true
+    }
+  }
+}

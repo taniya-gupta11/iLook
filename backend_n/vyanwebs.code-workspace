@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "vyanwebs",
+			"path": "../.."
+		},
+		{
+			"name": "keetAi",
+			"path": "../../../keetAi"
+		}
+	],
+	"settings": {}
+}

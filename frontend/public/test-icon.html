@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: transparent;
+      -webkit-app-region: drag;  /* whole window draggable */
+      cursor: grab;
+    }
+    .button {
+      width: 70px;
+      height: 70px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      -webkit-app-region: no-drag;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="button" id="restore">RESTORE</div>
+  <script>
+    document.getElementById('restore').onclick = () => {
+      if (window.iconApi) window.iconApi.restore();
+      else alert('iconApi not exposed');
+    };
+  </script>
+</body>
+</html>
